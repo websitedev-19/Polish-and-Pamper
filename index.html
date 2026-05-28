@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Polish & Pamper – Premium Nail & Spa, East London</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE6;
+  --warm-white: #FAF7F2;
+  --tan: #C4A882;
+  --brown: #6B3F2A;
+  --dark-brown: #3A2116;
+  --mocha: #8C6448;
+  --text-light: #9A8070;
+  --black: #1A120B;
+  --nav-height: 80px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--warm-white);
+  color: var(--dark-brown);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  transition: background .45s, box-shadow .45s;
+}
+nav.scrolled {
+  background: rgba(250,247,242,.97);
+  box-shadow: 0 1px 0 rgba(100,60,30,.08);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.logo-circle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1.5px solid var(--tan);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform .3s;
+}
+.nav-logo:hover .logo-circle { transform: rotate(-5deg) scale(1.05); }
+.logo-circle span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 7.5px;
+  font-weight: 600;
+  color: var(--brown);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: .04em;
+}
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark-brown);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dark-brown);
+  font-weight: 400;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--tan);
+  transition: width .35s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--mocha); }
+.nav-book-btn {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--warm-white);
+  background: var(--brown);
+  border: none;
+  padding: 13px 26px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  transition: background .3s, transform .2s, box-shadow .3s;
+  display: inline-block;
+}
+.nav-book-btn:hover {
+  background: var(--dark-brown);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(58,33,22,.3);
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--dark-brown);
+  transition: transform .35s, opacity .35s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: var(--warm-white);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 300;
+  color: var(--dark-brown);
+  text-decoration: none;
+  letter-spacing: .06em;
+  transition: color .2s;
+}
+.mobile-menu a:hover { color: var(--tan); }
+.mobile-menu .mob-book {
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--warm-white);
+  background: var(--brown);
+  padding: 15px 38px;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+/* ── HERO with PARALLAX ── */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.hero-parallax-bg {
+  position: absolute;
+  inset: -15%;
+  background: url('https://images.fresha.com/locations/location-profile-images/2702702/5787055/a7317e5b-6197-4c53-ada7-1454e26947ab-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=1800') center/cover no-repeat;
+  will-change: transform;
+  animation: heroZoomIn 1.2s ease-out both;
+}
+.hero-parallax-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(26,18,11,.78) 0%, rgba(26,18,11,.3) 60%, rgba(26,18,11,.1) 100%);
+}
+@keyframes heroZoomIn {
+  from { transform: scale(1.08); opacity: .6; }
+  to   { transform: scale(1.0); opacity: 1; }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 7vw 10vh;
+  max-width: 680px;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--tan);
+  font-weight: 400;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp .9s .5s forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(50px, 7.5vw, 92px);
+  font-weight: 300;
+  color: var(--warm-white);
+  line-height: 1.04;
+  letter-spacing: .02em;
+  margin-bottom: 26px;
+  opacity: 0;
+  animation: fadeUp .9s .7s forwards;
+}
+.hero-title em { font-style: italic; color: var(--tan); }
+.hero-sub {
+  font-size: 14.5px;
+  font-weight: 300;
+  color: rgba(245,239,230,.72);
+  letter-spacing: .03em;
+  line-height: 1.75;
+  max-width: 430px;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp .9s .9s forwards;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp .9s 1.1s forwards;
+}
+.btn-primary {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--dark-brown);
+  background: var(--cream);
+  border: none;
+  padding: 17px 38px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  transition: background .3s, transform .25s, box-shadow .3s, color .3s;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--tan);
+  transition: left .35s cubic-bezier(.25,.46,.45,.94);
+  z-index: 0;
+}
+.btn-primary:hover::before { left: 0; }
+.btn-primary:hover { color: var(--warm-white); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(100,60,30,.28); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-ghost {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid rgba(245,239,230,.4);
+  padding: 16px 32px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  transition: border-color .3s, color .3s, background .3s;
+  display: inline-block;
+}
+.btn-ghost:hover {
+  border-color: var(--tan);
+  color: var(--tan);
+  background: rgba(196,168,130,.07);
+}
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 38px; right: 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(245,239,230,.45);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp .9s 1.5s forwards;
+  z-index: 2;
+}
+.scroll-line {
+  width: 1px; height: 52px;
+  background: linear-gradient(to bottom, var(--tan), transparent);
+  animation: scrollPulse 2.2s 2s infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform: scaleY(1); opacity: .5; }
+  50% { transform: scaleY(1.2); opacity: 1; }
+}
+.hero-stats {
+  position: absolute;
+  bottom: 40px; left: 7vw;
+  display: flex;
+  gap: 40px;
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp .9s 1.3s forwards;
+}
+.hero-stat-item { display: flex; flex-direction: column; }
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--tan);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.45);
+  margin-top: 4px;
+}
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--dark-brown);
+  padding: 0 5vw;
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.trust-bar::-webkit-scrollbar { display: none; }
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 0;
+  flex: 1;
+  min-width: 160px;
+  border-right: 1px solid rgba(245,239,230,.08);
+  padding-right: 32px;
+  padding-left: 32px;
+  transition: background .3s;
+}
+.trust-item:first-child { padding-left: 0; }
+.trust-item:last-child { border-right: none; }
+.trust-item:hover { background: rgba(245,239,230,.03); }
+.trust-icon { font-size: 22px; opacity: .8; }
+.trust-info {}
+.trust-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--tan);
+  line-height: 1;
+}
+.trust-label {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.45);
+  margin-top: 3px;
+}
+
+/* ── STORY ── */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+}
+.story-image {
+  position: relative;
+  overflow: hidden;
+}
+.story-image-inner {
+  width: 70%; height: 100%;
+  min-height: 500px;
+  background: url('https://images.fresha.com/partner-portfolios/providers/2702702/9038fcad-6643-444f-b6c2-b673bf2c5418.jpeg?class=width-xlarge&dpr=1&keyId=Zhvs3FWlN6IKrXGU&signature=bTjGed62vL50tYatKIJBTtIBzPk&f_width=1920') center/cover no-repeat;
+  transition: transform 8s ease;
+  will-change: transform;
+}
+.story-image:hover .story-image-inner { transform: scale(1.04); }
+.story-content {
+  background: var(--cream);
+  padding: 90px 8vw 90px 7vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.section-label {
+  font-size: 10px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin-bottom: 22px;
+  font-weight: 400;
+}
+.story-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 300;
+  line-height: 1.13;
+  color: var(--dark-brown);
+  margin-bottom: 28px;
+}
+.story-title em { font-style: italic; color: var(--mocha); }
+.story-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-light);
+  max-width: 440px;
+  margin-bottom: 44px;
+}
+.story-detail-row {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.story-detail { display: flex; flex-direction: column; gap: 4px; }
+.story-detail-label {
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--tan);
+  font-weight: 400;
+}
+.story-detail-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  color: var(--dark-brown);
+}
+.story-sig {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-style: italic;
+  color: var(--mocha);
+  font-weight: 300;
+}
+
+/* ── SERVICES PREVIEW ── */
+.services-section {
+  padding: 120px 5vw;
+  background: var(--warm-white);
+}
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 70px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--dark-brown);
+  max-width: 420px;
+}
+.section-title em { font-style: italic; color: var(--tan); }
+.link-arrow {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--mocha);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tan);
+  padding-bottom: 2px;
+  font-weight: 400;
+  transition: color .25s, border-color .25s;
+  cursor: pointer;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: 'Jost', sans-serif;
+  display: inline-block;
+}
+.link-arrow:hover { color: var(--dark-brown); border-color: var(--dark-brown); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.service-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  text-decoration: none;
+}
+.service-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.25,.46,.45,.94);
+  display: block;
+}
+.service-card:hover img { transform: scale(1.07); }
+.service-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,18,11,.85) 0%, rgba(26,18,11,.08) 55%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 28px;
+  transition: background .4s;
+}
+.service-card:hover .service-overlay {
+  background: linear-gradient(to top, rgba(26,18,11,.93) 0%, rgba(26,18,11,.22) 65%);
+}
+.service-num {
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin-bottom: 10px;
+}
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.13;
+  margin-bottom: 10px;
+}
+.service-desc {
+  font-size: 12.5px;
+  color: rgba(245,239,230,.6);
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .5s ease, opacity .45s;
+  opacity: 0;
+}
+.service-card:hover .service-desc { max-height: 80px; opacity: 1; }
+.service-price {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--tan);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* ── PARALLAX BANNER ── */
+.parallax-banner {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.parallax-banner-bg {
+  position: absolute;
+  inset: -20%;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Black_colour.jpg/500px-Black_colour.jpg?_=20170110114905') center/cover no-repeat;
+  will-change: transform;
+}
+.parallax-banner-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(26,18,11,.62);
+}
+.parallax-banner-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 5vw;
+}
+.parallax-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4.5vw, 52px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.3;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+.parallax-quote em { color: var(--tan); font-style: normal; }
+.parallax-attr {
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.5);
+}
+
+/* ── GALLERY ── */
+.gallery-section {
+  padding: 120px 0;
+  background: var(--warm-white);
+}
+.gallery-header {
+  padding: 0 5vw 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  grid-template-rows: 320px 240px;
+  gap: 3px;
+}
+.gallery-mosaic .gm { overflow: hidden; }
+.gallery-mosaic .gm img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.gallery-mosaic .gm:hover img { transform: scale(1.07); }
+.gallery-mosaic .gm:nth-child(1) { grid-row: 1 / 3; }
+.gallery-mosaic .gm:nth-child(4) { grid-column: 2 / 4; }
+
+/* ── REVIEWS ── */
+.reviews-section {
+  background: var(--dark-brown);
+  padding: 110px 5vw;
+  position: relative;
+  overflow: hidden;
+}
+.reviews-section::before {
+  content: '"';
+  position: absolute;
+  top: -40px; left: 2vw;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 320px;
+  color: rgba(196,168,130,.055);
+  line-height: 1;
+  pointer-events: none;
+}
+.reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 64px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.reviews-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4.5vw, 50px);
+  font-weight: 300;
+  color: var(--cream);
+}
+.reviews-title em { font-style: italic; color: var(--tan); }
+.rating-badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(245,239,230,.05);
+  border: 1px solid rgba(196,168,130,.18);
+  padding: 16px 26px;
+  transition: background .3s;
+}
+.rating-badge:hover { background: rgba(245,239,230,.08); }
+.rating-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--tan);
+}
+.rating-detail { font-size: 11px; color: rgba(245,239,230,.45); letter-spacing: .08em; }
+.stars { color: var(--tan); font-size: 14px; letter-spacing: 2px; }
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.review-card {
+  background: rgba(245,239,230,.035);
+  border: 1px solid rgba(196,168,130,.09);
+  padding: 38px 34px;
+  transition: background .35s, transform .35s;
+}
+.review-card:hover { background: rgba(245,239,230,.065); transform: translateY(-4px); }
+.review-stars { color: var(--tan); font-size: 12px; letter-spacing: 3px; margin-bottom: 18px; }
+.review-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18.5px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.65;
+  margin-bottom: 26px;
+}
+.review-author {
+  font-size: 11px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--tan);
+  font-weight: 400;
+}
+.review-date { font-size: 11px; color: rgba(245,239,230,.28); margin-top: 4px; }
+
+/* ── PROCESS ── */
+.process-section {
+  padding: 120px 5vw;
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.process-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 56px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--dark-brown);
+  margin-bottom: 52px;
+}
+.process-title em { font-style: italic; color: var(--mocha); }
+.process-steps { display: flex; flex-direction: column; }
+.process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(100,60,30,.1);
+  transition: padding-left .35s;
+  cursor: default;
+}
+.process-step:first-child { padding-top: 0; }
+.process-step:last-child { border-bottom: none; padding-bottom: 0; }
+.process-step:hover { padding-left: 10px; }
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--tan);
+  min-width: 28px;
+  padding-top: 3px;
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--dark-brown);
+  margin-bottom: 6px;
+}
+.step-desc { font-size: 13.5px; color: var(--text-light); line-height: 1.65; }
+.process-image { position: relative; overflow: hidden; }
+.process-image img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  display: block;
+  transition: transform 8s ease;
+}
+.process-image:hover img { transform: scale(1.04); }
+.process-tag {
+  position: absolute;
+  bottom: 32px; left: -1px;
+  background: var(--brown);
+  color: var(--cream);
+  padding: 14px 28px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* ── CTA SECTION ── */
+.cta-section {
+  position: relative;
+  overflow: hidden;
+  padding: 130px 5vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.cta-parallax-bg {
+  position: absolute;
+  inset: -20%;
+  background: url('https://images.fresha.com/locations/location-profile-images/2702702/5787054/69756f65-0bf5-439a-bea2-73c10de03dc8-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=1600') center/cover no-repeat;
+  will-change: transform;
+}
+.cta-parallax-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(26,18,11,.75), rgba(26,18,11,.65));
+}
+.cta-eyebrow {
+  font-size: 10px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--tan);
+  font-weight: 400;
+  position: relative; z-index: 2;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 6.5vw, 76px);
+  font-weight: 300;
+  color: var(--warm-white);
+  line-height: 1.08;
+  max-width: 720px;
+  position: relative; z-index: 2;
+}
+.cta-title em { font-style: italic; color: var(--tan); }
+.cta-sub {
+  font-size: 14.5px;
+  color: rgba(245,239,230,.62);
+  max-width: 460px;
+  line-height: 1.75;
+  position: relative; z-index: 2;
+}
+.cta-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+  position: relative; z-index: 2;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black);
+  padding: 80px 5vw 38px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 56px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(245,239,230,.07);
+}
+.footer-brand-desc {
+  font-size: 13px;
+  color: rgba(245,239,230,.4);
+  line-height: 1.8;
+  margin-top: 20px;
+  max-width: 290px;
+}
+.footer-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.footer-logo-circle {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: rgba(245,239,230,.05);
+  border: 1px solid rgba(196,168,130,.22);
+  display: flex; align-items: center; justify-content: center;
+}
+.footer-logo-circle span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 7px;
+  font-weight: 600;
+  color: var(--tan);
+  text-align: center;
+  line-height: 1.2;
+}
+.footer-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.footer-col h4 {
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--tan);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul li a {
+  font-size: 13px;
+  color: rgba(245,239,230,.42);
+  text-decoration: none;
+  transition: color .25s;
+  letter-spacing: .03em;
+}
+.footer-col ul li a:hover { color: var(--tan); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 30px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footer-bottom p { font-size: 12px; color: rgba(245,239,230,.2); letter-spacing: .04em; }
+.footer-socials { display: flex; gap: 24px; }
+.footer-socials a {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.28);
+  text-decoration: none;
+  transition: color .25s;
+}
+.footer-socials a:hover { color: var(--tan); }
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity .9s cubic-bezier(.25,.46,.45,.94), transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity .9s cubic-bezier(.25,.46,.45,.94), transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity .9s cubic-bezier(.25,.46,.45,.94), transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.reveal-right.visible { opacity: 1; transform: none; }
+.rd1 { transition-delay: .1s; }
+.rd2 { transition-delay: .22s; }
+.rd3 { transition-delay: .34s; }
+.rd4 { transition-delay: .46s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── CURSOR HIGHLIGHT ── */
+.cursor-glow {
+  position: fixed;
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,168,130,.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: left .1s, top .1s;
+  mix-blend-mode: overlay;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .gallery-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 260px);
+  }
+  .gallery-mosaic .gm:nth-child(1) { grid-row: auto; }
+  .gallery-mosaic .gm:nth-child(4) { grid-column: auto; }
+  .process-section { gap: 60px; }
+}
+@media (max-width: 768px) {
+  :root { --nav-height: 66px; }
+  .nav-links, .nav-book-btn { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+  .story { grid-template-columns: 1fr; }
+  .story-image-inner { min-height: 340px; aspect-ratio: 16/9; }
+  .story-content { padding: 64px 6vw; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .service-card { aspect-ratio: 2/3; }
+  .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 220px); }
+  .gallery-mosaic .gm:nth-child(1), .gallery-mosaic .gm:nth-child(4) { grid-column: auto; grid-row: auto; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .process-section { grid-template-columns: 1fr; gap: 50px; padding: 80px 5vw; }
+  .process-image { order: -1; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .hero-stats { display: none; }
+}
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { aspect-ratio: 4/3; }
+  .gallery-mosaic { grid-template-columns: 1fr; grid-template-rows: repeat(4, 220px); }
+  .footer-top { grid-template-columns: 1fr; }
+  .story-detail-row { flex-wrap: wrap; gap: 24px; }
+  .trust-bar { gap: 0; }
+  .trust-item { min-width: 140px; padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 768px) {
+  .hero{
+    min-height:100svh !important;
+    height:auto !important;
+    align-items:flex-start !important;
+  }
+
+.hero-parallax-bg{
+  inset: 0 !important;
+  background-size: cover !important;
+  background-position: center 35% !important;
+}
+
+
+  .hero-content{
+    width:100% !important;
+    max-width:100% !important;
+    padding:120px 24px 60px !important;
+  }
+
+  .hero-title{
+    font-size:clamp(52px, 14vw, 82px) !important;
+    line-height:0.95 !important;
+    letter-spacing:-0.02em !important;
+    max-width:100% !important;
+  }
+
+  .hero-sub{
+    max-width:100% !important;
+    font-size:16px !important;
+    line-height:1.7 !important;
+  }
+
+  .hero-actions{
+    width:100% !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:14px !important;
+  }
+
+  .btn-primary,
+  .btn-ghost{
+    width:100% !important;
+    text-align:center !important;
+    justify-content:center !important;
+    display:flex !important;
+  }
+
+  .logo-text{
+    font-size:14px !important;
+    letter-spacing:.08em !important;
+  }
+
+  .service-card{
+    min-height:420px !important;
+    overflow:hidden !important;
+  }
+
+  .service-card img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover !important;
+    object-position:center !important;
+  }
+
+  .service-overlay{
+    padding:24px !important;
+  }
+
+  .gallery-mosaic .gm{
+    min-height:260px !important;
+    overflow:hidden !important;
+  }
+
+  .gallery-mosaic .gm img{
+    width:100% !important;
+    height:100% !important;
+    object-fit:cover !important;
+  }
+
+  .process-image{
+    overflow:hidden !important;
+  }
+
+  .process-image img{
+    width:100% !important;
+    height:auto !important;
+    object-fit:cover !important;
+  }
+
+  .sp-item{
+    grid-template-columns:1fr !important;
+  }
+
+  .sp-item-right{
+    width:100% !important;
+    align-items:flex-start !important;
+  }
+
+  .sp-book-btn{
+    width:100% !important;
+    text-align:center !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .hero-content{
+    padding:110px 20px 50px !important;
+  }
+
+  .hero-title{
+    font-size:clamp(44px, 15vw, 68px) !important;
+    line-height:0.98 !important;
+  }
+
+  .hero-sub{
+    font-size:15px !important;
+  }
+
+  .hero-eyebrow{
+    font-size:9px !important;
+    letter-spacing:.18em !important;
+    line-height:1.6 !important;
+  }
+
+  .service-card{
+    min-height:380px !important;
+  }
+
+  .story-title,
+  .section-title,
+  .reviews-title,
+  .process-title,
+  .cta-title{
+    line-height:1.08 !important;
+  }
+}
+
+
+
+/* ─────────────────────────────────────
+   FINAL RESPONSIVE SAFETY PATCH
+   Stops mobile text/image cut-offs and keeps every section usable.
+───────────────────────────────────── */
+img, picture, video, canvas, svg { max-width: 100%; }
+img { height: auto; }
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+body { word-wrap: break-word; overflow-wrap: anywhere; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+.hero-title, .story-title, .section-title, .reviews-title, .process-title, .cta-title,
+.sp-hero-title, .sp-cat-title, .service-name, .sp-item-name {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.hero, .sp-hero, .parallax-banner, .cta-section { isolation: isolate; }
+.hero-parallax-bg, .parallax-banner-bg, .cta-parallax-bg, .sp-hero-bg {
+  background-color: var(--dark-brown);
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+.service-card, .gallery-mosaic .gm, .story-image, .process-image { background: var(--cream); }
+.service-card img, .gallery-mosaic .gm img, .process-image img { min-width: 100%; min-height: 100%; }
+
+.sp-items { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.sp-item, .sp-item-info, .sp-item-right { min-width: 0; }
+.sp-item-name { line-height: 1.25; }
+.sp-book-btn { text-align: center; }
+.mobile-menu { overflow-y: auto; padding: 90px 24px 40px; }
+
+@media (hover: none) {
+  .service-desc { max-height: none; opacity: 1; }
+}
+
+@media (max-width: 1024px) {
+  nav { padding-inline: 24px; }
+  .hero-content { max-width: 620px; }
+  .story-content, .services-section, .reviews-section, .process-section, .cta-section, footer, .sp-content { padding-left: 5vw; padding-right: 5vw; }
+  .review-card { padding: 32px 26px; }
+}
+
+@media (max-width: 768px) {
+  nav { height: var(--nav-height); padding-inline: 18px; }
+  .cursor-glow, .hero-scroll-indicator { display: none !important; }
+
+  .hero {
+    min-height: 100svh !important;
+    height: auto !important;
+    align-items: flex-end !important;
+  }
+  .hero-parallax-bg {
+    inset: 0 !important;
+    transform: none !important;
+    background-position: center center !important;
+  }
+  .hero-parallax-bg::after {
+    background: linear-gradient(to bottom, rgba(26,18,11,.42) 0%, rgba(26,18,11,.72) 52%, rgba(26,18,11,.9) 100%) !important;
+  }
+  .hero-content {
+    padding: calc(var(--nav-height) + 50px) 20px 54px !important;
+  }
+  .hero-title {
+    font-size: clamp(42px, 13vw, 68px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0 !important;
+    margin-bottom: 20px !important;
+  }
+  .hero-sub {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+    margin-bottom: 30px !important;
+  }
+  .hero-actions, .cta-actions, .sp-cta-actions { align-items: stretch !important; }
+  .btn-primary, .btn-ghost, .nav-book-btn, .sp-book-btn {
+    min-height: 48px;
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .trust-bar { padding-inline: 0; scroll-snap-type: x proximity; }
+  .trust-item { scroll-snap-align: start; min-width: 220px; padding: 20px 22px; }
+
+  .story-image-inner { min-height: 320px !important; height: auto !important; }
+  .story-content { padding: 56px 22px !important; }
+  .story-body { max-width: none; }
+  .story-detail-row { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+  .services-section, .gallery-section, .reviews-section, .process-section { padding-top: 72px !important; padding-bottom: 72px !important; }
+  .section-header, .gallery-header, .reviews-header { margin-bottom: 38px; align-items: flex-start; }
+  .services-grid { grid-template-columns: 1fr !important; gap: 10px; }
+  .service-card { aspect-ratio: auto !important; min-height: 360px !important; }
+  .service-overlay { padding: 24px 20px !important; }
+  .service-desc { max-height: none !important; opacity: 1 !important; }
+
+  .parallax-banner { height: auto; min-height: 320px; padding-block: 70px; }
+  .parallax-banner-bg, .cta-parallax-bg, .sp-hero-bg { inset: 0 !important; transform: none !important; background-attachment: scroll !important; }
+
+  .gallery-mosaic { display: grid; grid-template-columns: 1fr !important; grid-template-rows: none !important; gap: 10px; }
+  .gallery-mosaic .gm { min-height: auto !important; aspect-ratio: 4 / 3; }
+
+  .review-card { transform: none !important; }
+  .process-section { display: flex !important; flex-direction: column; gap: 38px !important; }
+  .process-image { width: 100%; }
+  .process-image img { width: 100%; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; }
+  .process-tag { left: 0; right: 0; bottom: 0; width: 100%; text-align: center; padding: 12px 16px; line-height: 1.5; }
+
+  .cta-section { padding: 82px 22px !important; }
+  .footer-top { gap: 32px; }
+  .footer-bottom, .footer-socials { align-items: flex-start; }
+
+  .sp-hero { height: auto; min-height: 390px; align-items: flex-end; }
+  .sp-hero-content { padding: calc(var(--nav-height) + 54px) 22px 52px !important; }
+  .sp-filters {
+    position: static !important;
+    top: auto !important;
+    padding: 18px 16px !important;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  .sp-filters::-webkit-scrollbar { display: none; }
+  .sp-filter-btn { flex: 0 0 auto; white-space: nowrap; }
+  .sp-content { padding: 56px 18px 76px !important; }
+  .sp-cat-header { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .sp-cat-count { margin-left: 0; width: 100%; }
+  .sp-item { display: grid !important; grid-template-columns: 1fr !important; padding: 24px 20px !important; gap: 18px !important; }
+  .sp-item-right { align-items: stretch !important; width: 100%; }
+  .sp-book-btn { width: 100%; display: flex; align-items: center; justify-content: center; }
+  .sp-cta-bar { align-items: stretch; }
+}
+
+@media (max-width: 480px) {
+  .logo-circle { width: 40px; height: 40px; }
+  .logo-text { font-size: 13px !important; max-width: 140px; line-height: 1.15; }
+  .mobile-menu a { font-size: 30px; }
+  .hero-content { padding-inline: 18px !important; }
+  .hero-title { font-size: clamp(38px, 12.5vw, 56px) !important; }
+  .hero-eyebrow, .section-label, .cta-eyebrow { letter-spacing: .16em !important; line-height: 1.5; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; text-align: center; padding-inline: 18px; }
+  .section-title, .story-title, .process-title, .reviews-title { font-size: clamp(32px, 11vw, 44px) !important; }
+  .service-card { min-height: 330px !important; }
+  .service-name { font-size: 25px; }
+  .gallery-mosaic .gm { aspect-ratio: 1 / 1; }
+  .review-text { font-size: 17px; }
+  .footer-top { grid-template-columns: 1fr !important; }
+  .footer-socials { width: 100%; flex-wrap: wrap; gap: 14px 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="goHome()" style="cursor:pointer;">
+    <div class="logo-circle"><span>POLISH<br>&amp;<br>PAMPER</span></div>
+    <span class="logo-text">Polish &amp; Pamper</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="goHome()" style="cursor:pointer;">Home</a></li>
+    <li><a onclick="goServices()" style="cursor:pointer;">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank" class="nav-book-btn">Book Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="closeMobile();goHome();" style="cursor:pointer;">Home</a>
+  <a onclick="closeMobile();goServices();" style="cursor:pointer;">Services</a>
+  <a href="#gallery" class="mob-link">Gallery</a>
+  <a href="#reviews" class="mob-link">Reviews</a>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#contact" class="mob-link">Contact</a>
+  <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank" class="mob-book">Book Appointment</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="homePage">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-parallax-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">East London's Premier Nail &amp; Spa Studio</p>
+    <h1 class="hero-title">Where You Come<br>to <em>Unwind &amp; Shine</em></h1>
+    <p class="hero-sub">Nails, massage, lashes, waxing and spa treatments — all under one roof in Manor Park, East London. Your comfort is our craft.</p>
+    <div class="hero-actions">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank" class="btn-primary"><span>Book Your Visit</span></a>
+      <button onclick="goServices()" class="btn-ghost">View Services</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <span class="hero-stat-num">4.9★</span>
+      <span class="hero-stat-label">Google Rating</span>
+    </div>
+    <div class="hero-stat-item">
+      <span class="hero-stat-num">105+</span>
+      <span class="hero-stat-label">Happy Clients</span>
+    </div>
+    <div class="hero-stat-item">
+      <span class="hero-stat-num">E12</span>
+      <span class="hero-stat-label">East London</span>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar reveal">
+  <div class="trust-item">
+    <div class="trust-icon">⭐</div>
+    <div class="trust-info">
+      <div class="trust-val">4.9 / 5</div>
+      <div class="trust-label">Google Reviews</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">💅</div>
+    <div class="trust-info">
+      <div class="trust-val">BIAB & Gel</div>
+      <div class="trust-label">Nail Specialists</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🌿</div>
+    <div class="trust-info">
+      <div class="trust-val">Spa & Massage</div>
+      <div class="trust-label">Full Wellness Menu</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">📍</div>
+    <div class="trust-info">
+      <div class="trust-val">730 Romford Rd</div>
+      <div class="trust-label">Manor Park, E12</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">🏳️‍🌈</div>
+    <div class="trust-info">
+      <div class="trust-val">Inclusive Space</div>
+      <div class="trust-label">LGBTQ+ Friendly</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY / ABOUT -->
+<section id="about" class="story">
+  <div class="story-image reveal-left">
+    <div class="story-image-inner"></div>
+  </div>
+  <div class="story-content">
+    <p class="section-label reveal">Our Story</p>
+    <h2 class="story-title reveal rd1">A Space Built for<br><em>You to Breathe</em></h2>
+    <p class="story-body reveal rd2">At Polish &amp; Pamper, we've created more than a salon — it's a sanctuary. Nestled on Romford Road in Manor Park, our women-owned studio brings together expert nail care, relaxing spa treatments, Japanese head spa, massage therapy, and so much more. Every visit is designed to leave you feeling genuinely restored.</p>
+    <div class="story-detail-row reveal rd3">
+      <div class="story-detail">
+        <span class="story-detail-label">Location</span>
+        <span class="story-detail-val">730 Romford Rd, E12</span>
+      </div>
+      <div class="story-detail">
+        <span class="story-detail-label">Hours</span>
+        <span class="story-detail-val">Mon–Sat 9am–7pm</span>
+      </div>
+      <div class="story-detail">
+        <span class="story-detail-label">Owned by</span>
+        <span class="story-detail-val">Women-led team</span>
+      </div>
+    </div>
+    <span class="story-sig reveal rd4">Polish &amp; Pamper</span>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section id="services" class="services-section">
+  <div class="section-header">
+    <h2 class="section-title reveal">Our <em>Signature</em><br>Treatments</h2>
+    <button onclick="goServices()" class="link-arrow reveal">Explore All Services →</button>
+  </div>
+  <div class="services-grid">
+    <a onclick="goServices('nails')" data-service-category="nails" class="service-card reveal" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=700&q=80&fit=crop" alt="Manicure" loading="lazy">
+      <div class="service-overlay">
+        <p class="service-num">01</p>
+        <h3 class="service-name">Manicures</h3>
+        <p class="service-desc">Classic, gel, BIAB and express options — beautiful nails tailored to your lifestyle.</p>
+        <p class="service-price">From £20</p>
+      </div>
+    </a>
+    <a onclick="goServices('pedicure')" data-service-category="pedicure" class="service-card reveal rd1" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&q=80&fit=crop" alt="Pedicure spa" loading="lazy">
+      <div class="service-overlay">
+        <p class="service-num">02</p>
+        <h3 class="service-name">Pedicures</h3>
+        <p class="service-desc">From classic care to indulgent deluxe spa rituals for your feet and lower legs.</p>
+        <p class="service-price">From £30</p>
+      </div>
+    </a>
+    <a onclick="goServices('massage')" data-service-category="massage" class="service-card reveal rd2" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=700&q=80&fit=crop" alt="Massage therapy" loading="lazy">
+      <div class="service-overlay">
+        <p class="service-num">03</p>
+        <h3 class="service-name">Massage</h3>
+        <p class="service-desc">Full body relaxation, Swedish, deep tissue and targeted tension relief.</p>
+        <p class="service-price">From £45</p>
+      </div>
+    </a>
+    <a onclick="goServices()" class="service-card reveal" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=80&fit=crop" alt="Facial skincare" loading="lazy">
+      <div class="service-overlay">
+        <p class="service-num">04</p>
+        <h3 class="service-name">Facials</h3>
+        <p class="service-desc">Cleansing, nourishing and brightening facial treatments for every skin type.</p>
+        <p class="service-price">From £40</p>
+      </div>
+    </a>
+    <a onclick="goServices()" class="service-card reveal rd1" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=700&q=80&fit=crop" alt="Lash and brow beauty" loading="lazy">
+      <div class="service-overlay">
+        <p class="service-num">05</p>
+        <h3 class="service-name">Lashes &amp; Brows</h3>
+        <p class="service-desc">Tinting, shaping, extensions and lamination for a polished, defined look.</p>
+        <p class="service-price">From £15</p>
+      </div>
+    </a>
+    <a onclick="goServices()" class="service-card reveal rd2" style="cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700&q=80&fit=crop" alt="Japanese head spa" loading="lazy">
+      <div class="service-overlay">
+        <p class="service-num">06</p>
+        <h3 class="service-name">Japanese Head Spa</h3>
+        <p class="service-desc">A deeply calming scalp ritual combining cleansing, massage and scalp care.</p>
+        <p class="service-price">From £60</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PARALLAX QUOTE BANNER -->
+<div class="parallax-banner">
+  <div class="parallax-banner-bg" id="bannerBg"></div>
+  <div class="parallax-banner-content reveal">
+    <p class="parallax-quote">"Every detail matters. Every client deserves to feel <em>truly pampered.</em>"</p>
+    <p class="parallax-attr">Polish &amp; Pamper · Manor Park, London</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="gallery-header">
+    <h2 class="section-title reveal">Inside the <em>Studio</em></h2>
+    <a href="https://www.instagram.com/polishandpamperuk/" target="_blank" class="link-arrow reveal">@polishandpamperuk →</a>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gm reveal">
+      <img src="https://images.fresha.com/locations/location-profile-images/2702702/5787054/69756f65-0bf5-439a-bea2-73c10de03dc8-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=1000" alt="Salon interior" loading="lazy">
+    </div>
+    <div class="gm reveal rd1">
+      <img src="https://images.fresha.com/locations/location-profile-images/2702702/5787055/a7317e5b-6197-4c53-ada7-1454e26947ab-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=800" alt="Pedicure chairs" loading="lazy">
+    </div>
+    <div class="gm reveal rd2">
+      <img src="https://images.fresha.com/locations/location-profile-images/2702702/5787056/0e271d6b-f978-4240-842b-d95a6962d2f8-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=800" alt="Salon front" loading="lazy">
+    </div>
+    <div class="gm reveal rd1">
+      <img src="https://images.fresha.com/locations/location-profile-images/2702702/5787060/9d407373-53ca-400c-b4fb-6da85517c451-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=800" alt="Reception" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="reviews-header">
+    <h2 class="reviews-title reveal">What Our <em>Clients</em> Say</h2>
+    <div class="rating-badge reveal">
+      <span class="rating-num">4.9</span>
+      <div>
+        <div class="stars">★★★★★</div>
+        <p class="rating-detail">105 Reviews · Google</p>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Joy listens to every single detail, and the quality of her work is incredible. I've been coming for months and genuinely cannot go anywhere else."</p>
+      <p class="review-author">Verified Client</p>
+      <p class="review-date">Google Review</p>
+    </div>
+    <div class="review-card reveal rd1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I had a deluxe pedicure and it was a wonderful experience from start to finish. Maryna continuously checked in to make sure I was completely happy."</p>
+      <p class="review-author">Fateha Y.</p>
+      <p class="review-date">2 months ago</p>
+    </div>
+    <div class="review-card reveal rd2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The girls were so lovely! My nails look exactly like my inspo pic. Lovely relaxing atmosphere and clean, calm space — I'll absolutely be back."</p>
+      <p class="review-author">Emaan</p>
+      <p class="review-date">4 months ago</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="process-content">
+    <p class="section-label reveal">The Experience</p>
+    <h2 class="process-title reveal">Your Visit,<br><em>Step by Step</em></h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <span class="step-num">01</span>
+        <div><h4 class="step-title">Book Online</h4><p class="step-desc">Choose your service and preferred tech via Fresha — quick, easy and instant confirmation.</p></div>
+      </div>
+      <div class="process-step reveal rd1">
+        <span class="step-num">02</span>
+        <div><h4 class="step-title">Arrive &amp; Unwind</h4><p class="step-desc">Step into our calm studio. You're greeted with warmth and shown to your treatment space.</p></div>
+      </div>
+      <div class="process-step reveal rd2">
+        <span class="step-num">03</span>
+        <div><h4 class="step-title">Your Treatment</h4><p class="step-desc">Expert hands, premium products, your comfort as the only priority throughout.</p></div>
+      </div>
+      <div class="process-step reveal rd3">
+        <span class="step-num">04</span>
+        <div><h4 class="step-title">Leave Glowing</h4><p class="step-desc">Walk out feeling refreshed, beautiful and ready for whatever comes next.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="process-image reveal-right">
+    <img src="https://images.fresha.com/partner-portfolios/providers/2702702/11ed1d72-d9aa-4949-b85b-31b69fcb0acb.jpeg?class=square512&dpr=1&keyId=Zhvs3FWlN6IKrXGU&signature=9WrZoPe5ZbeYXXwI7Bsx2uD43fQ&f_width=640">
+    <div class="process-tag">Proudly Women-Owned · LGBTQ+ Friendly</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-parallax-bg" id="ctaBg"></div>
+  <p class="cta-eyebrow reveal">730 Romford Road, London E12 6BT</p>
+  <h2 class="cta-title reveal">Ready to Feel <em>Pampered?</em></h2>
+  <p class="cta-sub reveal">Book online in seconds — or give us a call. We can't wait to welcome you.</p>
+  <div class="cta-actions reveal">
+    <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank" class="btn-primary"><span>Book Online</span></a>
+    <a href="tel:02086373473" class="btn-ghost">📞 020 8637 3473</a>
+    <a href="https://www.google.com/maps/place/POLISH+%26+PAMPER/@51.5419914,0.0149051,11290m/data=!3m2!1e3!5s0x47d8a656a60f0a35:0x9dbb700dea3d2702!4m6!3m5!1s0x47d8a787e5ec552f:0x3e716dfcbede4c35!8m2!3d51.5525795!4d0.0531741!16s%2Fg%2F11ykp5jltp" target="_blank" class="btn-ghost">📍 Get Directions</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo-wrap" onclick="goHome()" style="cursor:pointer;">
+        <div class="footer-logo-circle"><span>P&amp;P</span></div>
+        <span class="footer-logo-text">Polish &amp; Pamper</span>
+      </a>
+      <p class="footer-brand-desc">East London's premier nail and spa studio. Expert treatments, a welcoming space and results you'll love — every single time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a onclick="goServices()" style="cursor:pointer;">Manicures</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Pedicures</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Nail Extensions</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Massage</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Facials</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Japanese Head Spa</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Lashes &amp; Brows</a></li>
+        <li><a onclick="goServices()" style="cursor:pointer;">Waxing &amp; Threading</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/place/POLISH+%26+PAMPER/@51.5419914,0.0149051,11290m/data=!3m2!1e3!5s0x47d8a656a60f0a35:0x9dbb700dea3d2702!4m6!3m5!1s0x47d8a787e5ec552f:0x3e716dfcbede4c35!8m2!3d51.5525795!4d0.0531741!16s%2Fg%2F11ykp5jltp" target="_blank">730 Romford Road</a></li>
+        <li><a href="https://www.google.com/maps/place/POLISH+%26+PAMPER/@51.5419914,0.0149051,11290m/data=!3m2!1e3!5s0x47d8a656a60f0a35:0x9dbb700dea3d2702!4m6!3m5!1s0x47d8a787e5ec552f:0x3e716dfcbede4c35!8m2!3d51.5525795!4d0.0531741!16s%2Fg%2F11ykp5jltp" target="_blank">London E12 6BT</a></li>
+        <li><a href="javascript:void(0)">Mon–Sat: 9am – 7pm</a></li>
+        <li><a href="javascript:void(0)">Sun: 10am – 5pm</a></li>
+        <li><a href="tel:02086373473">020 8637 3473</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/polishandpamperuk/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/p/Polish-Pamper-61584487329160/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank">Book on Fresha</a></li>
+        <li><a href="https://www.google.com/maps/place/POLISH+%26+PAMPER/@51.5419914,0.0149051,11290m/data=!3m2!1e3!5s0x47d8a656a60f0a35:0x9dbb700dea3d2702!4m6!3m5!1s0x47d8a787e5ec552f:0x3e716dfcbede4c35!8m2!3d51.5525795!4d0.0531741!16s%2Fg%2F11ykp5jltp" target="_blank">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Polish &amp; Pamper. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/polishandpamperuk/" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/p/Polish-Pamper-61584487329160/" target="_blank">Facebook</a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank">Fresha</a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- end homePage -->
+
+
+<!-- ══════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════ -->
+<div id="servicesPage" style="display:none;">
+
+<style>
+/* Services Page Styles */
+.sp-hero {
+  position: relative;
+  height: 52vh;
+  min-height: 380px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.sp-hero-bg {
+  position: absolute;
+  inset: -15%;
+  background: url('https://images.fresha.com/locations/location-profile-images/2702702/5787054/69756f65-0bf5-439a-bea2-73c10de03dc8-PolishPamper-GB-England-London-Fresha.jpg?class=venue-gallery-large&f_width=1400') center/cover no-repeat;
+  will-change: transform;
+}
+.sp-hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(to right, rgba(26,18,11,.82) 0%, rgba(26,18,11,.3) 100%);
+}
+.sp-hero-content {
+  position: relative; z-index:2;
+  padding: 0 7vw 64px;
+}
+.sp-breadcrumb {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.45);
+  margin-bottom: 18px;
+}
+.sp-breadcrumb button {
+  background: none; border:none; color: var(--tan);
+  cursor:pointer; font-family:'Jost',sans-serif;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  padding:0; transition:color .25s;
+}
+.sp-breadcrumb button:hover { color: var(--cream); }
+.sp-hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 300;
+  color: var(--warm-white);
+  line-height: 1.08;
+}
+.sp-hero-title em { font-style:italic; color:var(--tan); }
+.sp-hero-sub {
+  font-size:14px; color:rgba(245,239,230,.6);
+  margin-top:16px; max-width:480px; line-height:1.7;
+}
+
+/* Filter Tabs */
+.sp-filters {
+  background: var(--cream);
+  padding: 28px 5vw;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 50;
+  border-bottom: 1px solid rgba(100,60,30,.08);
+}
+.sp-filter-btn {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-family: 'Jost',sans-serif;
+  background: transparent;
+  border: 1px solid rgba(100,60,30,.18);
+  color: var(--text-light);
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: all .25s;
+}
+.sp-filter-btn:hover, .sp-filter-btn.active {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: var(--cream);
+}
+
+/* Service Categories */
+.sp-content {
+  padding: 80px 5vw 120px;
+  background: var(--warm-white);
+}
+.sp-category {
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s, transform .7s;
+}
+.sp-category.vis { opacity:1; transform:none; }
+.sp-cat-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(100,60,30,.1);
+}
+.sp-cat-icon { font-size: 28px; }
+.sp-cat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3.5vw, 38px);
+  font-weight: 300;
+  color: var(--dark-brown);
+}
+.sp-cat-title em { font-style:italic; color:var(--tan); }
+.sp-cat-count {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.sp-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2px;
+}
+.sp-item {
+  background: var(--cream);
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  transition: background .3s, transform .3s;
+  cursor: pointer;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.sp-item:hover {
+  background: #EEE3D2;
+  transform: translateX(4px);
+  border-left-color: var(--tan);
+}
+.sp-item-info {}
+.sp-item-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--dark-brown);
+  margin-bottom: 6px;
+}
+.sp-item-duration {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: .04em;
+}
+.sp-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.sp-item-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--brown);
+}
+.sp-book-btn {
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-family: 'Jost',sans-serif;
+  font-weight: 400;
+  background: var(--brown);
+  color: var(--cream);
+  border: none;
+  padding: 9px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .25s, transform .2s;
+  display: inline-block;
+  white-space: nowrap;
+}
+.sp-book-btn:hover { background: var(--dark-brown); transform: translateY(-1px); }
+
+/* CTA bar */
+.sp-cta-bar {
+  background: var(--dark-brown);
+  padding: 36px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.sp-cta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--cream);
+}
+.sp-cta-text em { font-style:italic; color:var(--tan); }
+.sp-cta-actions { display:flex; gap:14px; flex-wrap:wrap; }
+
+@media (max-width: 600px) {
+  .sp-items { grid-template-columns: 1fr; }
+  .sp-filters { gap: 6px; }
+  .sp-filter-btn { font-size: 10px; padding: 8px 14px; }
+}
+</style>
+
+<!-- Hero -->
+<section class="sp-hero">
+  <div class="sp-hero-bg" id="spHeroBg"></div>
+  <div class="sp-hero-content">
+    <p class="sp-breadcrumb"><button onclick="goHome()">Home</button> / Services</p>
+    <h1 class="sp-hero-title">Our <em>Full Menu</em></h1>
+    <p class="sp-hero-sub">From nail artistry to massage, facials, waxing and beyond — everything you need in one studio.</p>
+  </div>
+</section>
+
+<!-- Filters -->
+<div class="sp-filters" id="spFilters">
+  <button class="sp-filter-btn active" onclick="filterServices('all',this)">All Services</button>
+  <button class="sp-filter-btn" onclick="filterServices('nails',this)">Nails</button>
+  <button class="sp-filter-btn" onclick="filterServices('pedicure',this)">Pedicure</button>
+  <button class="sp-filter-btn" onclick="filterServices('massage',this)">Massage</button>
+  <button class="sp-filter-btn" onclick="filterServices('facial',this)">Facials</button>
+  <button class="sp-filter-btn" onclick="filterServices('lashes',this)">Lashes &amp; Brows</button>
+  <button class="sp-filter-btn" onclick="filterServices('waxing',this)">Waxing</button>
+  <button class="sp-filter-btn" onclick="filterServices('headspa',this)">Head Spa</button>
+  <button class="sp-filter-btn" onclick="filterServices('whitening',this)">Tooth Whitening</button>
+</div>
+
+<!-- Service Content -->
+<div class="sp-content" id="spContent">
+
+  <!-- MANICURE -->
+  <div class="sp-category" data-cat="nails" id="cat-nails">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">💅</span>
+      <h2 class="sp-cat-title">Manicure &amp; <em>Nail Extensions</em></h2>
+      <span class="sp-cat-count">12 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Acrylic Full Set (Short/Medium)</div><div class="sp-item-duration">⏱ 1 hour</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£40</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Classic Manicure (Regular/Halal Polish)</div><div class="sp-item-duration">⏱ 40 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£20</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Classic Manicure (Gel Polish)</div><div class="sp-item-duration">⏱ 50 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£28</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Express Manicure</div><div class="sp-item-duration">⏱ 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£15</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">BIAB (Builder in a Bottle)</div><div class="sp-item-duration">⏱ 1 hr 15 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£45</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Gel Extensions (Full Set)</div><div class="sp-item-duration">⏱ 1 hr 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£50</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Nail Art (per nail)</div><div class="sp-item-duration">⏱ Varies</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">From £3</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Acrylic Infills</div><div class="sp-item-duration">⏱ 45 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£30</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Gel Polish Removal</div><div class="sp-item-duration">⏱ 20 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£10</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">French Manicure</div><div class="sp-item-duration">⏱ 50 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£30</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Chrome / Mirror Nails (add-on)</div><div class="sp-item-duration">⏱ Add-on</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£8</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Acrylic Full Set (Long)</div><div class="sp-item-duration">⏱ 1 hr 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£50</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- PEDICURE -->
+  <div class="sp-category" data-cat="pedicure" id="cat-pedicure">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">🦶</span>
+      <h2 class="sp-cat-title"><em>Pedicure</em> Treatments</h2>
+      <span class="sp-cat-count">5 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Classic Pedicure (Regular/Halal Polish)</div><div class="sp-item-duration">⏱ 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£30</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Classic Pedicure (Gel Polish)</div><div class="sp-item-duration">⏱ 35 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£35</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Deluxe Pedicure (Regular Polish)</div><div class="sp-item-duration">⏱ 50 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£40</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Deluxe Pedicure (Gel Polish)</div><div class="sp-item-duration">⏱ 55 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£48</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Express Pedicure</div><div class="sp-item-duration">⏱ 20 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£20</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- MASSAGE -->
+  <div class="sp-category" data-cat="massage" id="cat-massage">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">🤲</span>
+      <h2 class="sp-cat-title">Massage &amp; <em>Body Therapy</em></h2>
+      <span class="sp-cat-count">6 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Full Body Relaxation Massage</div><div class="sp-item-duration">⏱ 60 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£55</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Full Body Massage (90 mins)</div><div class="sp-item-duration">⏱ 90 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£75</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Back, Neck &amp; Shoulder Massage</div><div class="sp-item-duration">⏱ 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£35</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Deep Tissue Massage</div><div class="sp-item-duration">⏱ 60 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£60</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Foot &amp; Leg Massage</div><div class="sp-item-duration">⏱ 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£30</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Pregnancy Massage</div><div class="sp-item-duration">⏱ 60 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£58</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- FACIALS -->
+  <div class="sp-category" data-cat="facial" id="cat-facial">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">✨</span>
+      <h2 class="sp-cat-title">Facials &amp; <em>Skin Care</em></h2>
+      <span class="sp-cat-count">4 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Classic Facial</div><div class="sp-item-duration">⏱ 45 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£40</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Deep Cleansing Facial</div><div class="sp-item-duration">⏱ 60 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£55</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Anti-Ageing Facial</div><div class="sp-item-duration">⏱ 60 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£65</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Express Glow Facial</div><div class="sp-item-duration">⏱ 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£30</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- LASHES & BROWS -->
+  <div class="sp-category" data-cat="lashes" id="cat-lashes">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">👁</span>
+      <h2 class="sp-cat-title">Lashes &amp; <em>Brows</em></h2>
+      <span class="sp-cat-count">6 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Lash Lift &amp; Tint</div><div class="sp-item-duration">⏱ 45 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£40</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Lash Extensions (Classic)</div><div class="sp-item-duration">⏱ 90 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£55</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Lash Tint</div><div class="sp-item-duration">⏱ 20 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£15</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Eyebrow Tint</div><div class="sp-item-duration">⏱ 20 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£12</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Brow Lamination</div><div class="sp-item-duration">⏱ 45 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£35</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Eyebrow Shape &amp; Tint</div><div class="sp-item-duration">⏱ 25 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£18</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- WAXING -->
+  <div class="sp-category" data-cat="waxing" id="cat-waxing">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">🌸</span>
+      <h2 class="sp-cat-title">Waxing &amp; <em>Threading</em></h2>
+      <span class="sp-cat-count">5 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Full Leg Wax</div><div class="sp-item-duration">⏱ 40 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£30</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Half Leg Wax</div><div class="sp-item-duration">⏱ 25 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£18</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Underarm Wax</div><div class="sp-item-duration">⏱ 15 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£12</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Eyebrow Threading</div><div class="sp-item-duration">⏱ 15 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£10</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Full Body Wax</div><div class="sp-item-duration">⏱ 90 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£75</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- JAPANESE HEAD SPA -->
+  <div class="sp-category" data-cat="headspa" id="cat-headspa">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">🌊</span>
+      <h2 class="sp-cat-title">Japanese <em>Head Spa</em></h2>
+      <span class="sp-cat-count">3 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Japanese Head Spa (60 mins)</div><div class="sp-item-duration">⏱ 60 mins · Deeply calming scalp ritual</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£60</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Japanese Head Spa (90 mins)</div><div class="sp-item-duration">⏱ 90 mins · Extended treatment</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£85</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Scalp Treatment (Add-on)</div><div class="sp-item-duration">⏱ 20 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£20</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- TOOTH WHITENING -->
+  <div class="sp-category" data-cat="whitening" id="cat-whitening">
+    <div class="sp-cat-header">
+      <span class="sp-cat-icon">🦷</span>
+      <h2 class="sp-cat-title">Tooth <em>Whitening</em></h2>
+      <span class="sp-cat-count">2 treatments</span>
+    </div>
+    <div class="sp-items">
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Teeth Whitening (30 mins)</div><div class="sp-item-duration">⏱ 30 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£59</div><span class="sp-book-btn">Book</span></div>
+      </a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2/booking?offerItems=sv%3A25950007&cartId=b4e795d7-cf4e-4d39-a7cd-8995ee4918be" target="_blank" class="sp-item" target="_blank" class="sp-item">
+        <div class="sp-item-info"><div class="sp-item-name">Teeth Whitening (60 mins)</div><div class="sp-item-duration">⏱ 60 mins</div></div>
+        <div class="sp-item-right"><div class="sp-item-price">£89</div><span class="sp-book-btn">Book</span></div>
+      </a>
+    </div>
+  </div>
+
+</div><!-- end sp-content -->
+
+<!-- Bottom CTA Bar -->
+<div class="sp-cta-bar">
+  <p class="sp-cta-text">Not sure what you need? <em>Let us guide you.</em></p>
+  <div class="sp-cta-actions">
+    <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank" class="btn-primary"><span>Book on Fresha</span></a>
+    <a href="tel:02086373473" class="btn-ghost" style="color:var(--cream);border-color:rgba(245,239,230,.3);">Call Us</a>
+  </div>
+</div>
+
+<!-- Services Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo-wrap" onclick="goHome()" style="cursor:pointer;">
+        <div class="footer-logo-circle"><span>P&amp;P</span></div>
+        <span class="footer-logo-text">Polish &amp; Pamper</span>
+      </a>
+      <p class="footer-brand-desc">East London's premier nail and spa studio. Expert treatments, a welcoming space and results you'll love.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="goHome()" style="cursor:pointer;">Home</a></li>
+        <li><a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank">Book Now</a></li>
+        <li><a href="https://www.google.com/maps/place/POLISH+%26+PAMPER/@51.5419914,0.0149051,11290m/data=!3m2!1e3!5s0x47d8a656a60f0a35:0x9dbb700dea3d2702!4m6!3m5!1s0x47d8a787e5ec552f:0x3e716dfcbede4c35!8m2!3d51.5525795!4d0.0531741!16s%2Fg%2F11ykp5jltp" target="_blank">Get Directions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/place/POLISH+%26+PAMPER/@51.5419914,0.0149051,11290m/data=!3m2!1e3!5s0x47d8a656a60f0a35:0x9dbb700dea3d2702!4m6!3m5!1s0x47d8a787e5ec552f:0x3e716dfcbede4c35!8m2!3d51.5525795!4d0.0531741!16s%2Fg%2F11ykp5jltp" target="_blank">730 Romford Road, E12 6BT</a></li>
+        <li><a href="javascript:void(0)">Mon–Sat: 9am – 7pm</a></li>
+        <li><a href="tel:02086373473">020 8637 3473</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/polishandpamperuk/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/p/Polish-Pamper-61584487329160/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank">Fresha</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Polish &amp; Pamper. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/polishandpamperuk/" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/p/Polish-Pamper-61584487329160/" target="_blank">Facebook</a>
+      <a href="https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2" target="_blank">Fresha</a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- end servicesPage -->
+
+
+<script>
+/* ─────────────────────────────────────
+   BUTTON + PAGE SYSTEM
+   This makes every nav, mobile, service, footer, filter,
+   Fresha, Instagram, Facebook and Maps button behave properly.
+───────────────────────────────────── */
+
+const FRESHA_URL = "https://www.fresha.com/en-GB/a/polish-pamper-london-730-romford-road-tmg5xyp2";
+
+const homePage = document.getElementById("homePage");
+const servicesPage = document.getElementById("servicesPage");
+const navbar = document.getElementById("navbar");
+const hamburger = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+const cursor = document.getElementById("cursorGlow");
+
+function closeMobile(){
+  if(hamburger) hamburger.classList.remove("open");
+  if(mobileMenu) mobileMenu.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function goHome(targetId){
+  if(homePage) homePage.style.display = "";
+  if(servicesPage) servicesPage.style.display = "none";
+  closeMobile();
+
+  requestAnimationFrame(() => {
+    initReveal();
+
+    if(targetId){
+      const target = document.getElementById(targetId);
+      if(target){
+        const offset = navbar ? navbar.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+        return;
+      }
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+function goServices(category){
+  if(homePage) homePage.style.display = "none";
+  if(servicesPage) servicesPage.style.display = "";
+  closeMobile();
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    revealServiceCategories();
+
+    if(category){
+      const button = document.querySelector(`.sp-filter-btn[onclick*="${category}"]`);
+      filterServices(category, button || null);
+    }
+  });
+}
+
+function revealServiceCategories(){
+  document.querySelectorAll("#servicesPage .sp-category").forEach((el, index) => {
+    setTimeout(() => el.classList.add("vis"), index * 70);
+  });
+}
+
+/* ── Nav scroll ── */
+window.addEventListener("scroll", () => {
+  if(navbar) navbar.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+/* ── Hamburger ── */
+if(hamburger && mobileMenu){
+  hamburger.addEventListener("click", () => {
+    const open = hamburger.classList.toggle("open");
+    mobileMenu.classList.toggle("open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+}
+
+/* ── Internal hash links:
+   Works even when user is on Services page and clicks Gallery/About/etc.
+───────────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    const href = link.getAttribute("href");
+
+    if(!href || href === "#"){
+      event.preventDefault();
+      goHome();
+      return;
+    }
+
+    const targetId = href.slice(1);
+    const targetOnHome = homePage && homePage.querySelector(`#${CSS.escape(targetId)}`);
+
+    if(targetOnHome){
+      event.preventDefault();
+      goHome(targetId);
+    }
+  });
+});
+
+/* ── Mobile menu links close properly ── */
+document.querySelectorAll(".mob-link, .mob-book").forEach(link => {
+  link.addEventListener("click", () => closeMobile());
+});
+
+/* ── Scroll reveal ── */
+let revealObserver;
+
+function initReveal(){
+  if(revealObserver) revealObserver.disconnect();
+
+  const reveals = document.querySelectorAll(
+    ".reveal:not(.visible), .reveal-left:not(.visible), .reveal-right:not(.visible)"
+  );
+
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  reveals.forEach(el => revealObserver.observe(el));
+}
+
+initReveal();
+
+/* ── Parallax ── */
+function applyParallax(){
+  const scrollY = window.scrollY;
+  const isSmallScreen = window.innerWidth <= 768;
+
+  const heroBg = document.getElementById("heroBg");
+  if(heroBg && homePage && homePage.style.display !== "none"){
+    heroBg.style.transform = isSmallScreen ? "none" : `translateY(${scrollY * 0.35}px)`;
+  }
+
+  const bannerBg = document.getElementById("bannerBg");
+  if(bannerBg){
+    const rect = bannerBg.parentElement.getBoundingClientRect();
+    const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
+    bannerBg.style.transform = isSmallScreen ? "none" : `translateY(${offset * 0.3}px)`;
+  }
+
+  const ctaBg = document.getElementById("ctaBg");
+  if(ctaBg){
+    const rect = ctaBg.parentElement.getBoundingClientRect();
+    const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
+    ctaBg.style.transform = isSmallScreen ? "none" : `translateY(${offset * 0.28}px)`;
+  }
+
+  const spHeroBg = document.getElementById("spHeroBg");
+  if(spHeroBg && servicesPage && servicesPage.style.display !== "none"){
+    spHeroBg.style.transform = isSmallScreen ? "none" : `translateY(${scrollY * 0.22}px)`;
+  }
+}
+
+window.addEventListener("scroll", applyParallax, { passive: true });
+window.addEventListener("resize", applyParallax);
+applyParallax();
+
+/* ── Cursor glow ── */
+if(cursor){
+  document.addEventListener("mousemove", event => {
+    cursor.style.left = event.clientX + "px";
+    cursor.style.top = event.clientY + "px";
+  });
+}
+
+
+
+/* ── Image fallbacks ──
+   If a Fresha/Instagram-hosted photo refuses to load on a device,
+   swap it to a clean service-related photo instead of leaving a blank gap.
+───────────────────────────────────── */
+const IMAGE_FALLBACKS = [
+  "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80",
+  "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1400&q=80",
+  "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=80",
+  "https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1400&q=80",
+  "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80"
+];
+
+document.querySelectorAll("img").forEach((img, index) => {
+  img.addEventListener("error", () => {
+    img.src = IMAGE_FALLBACKS[index % IMAGE_FALLBACKS.length];
+  }, { once: true });
+});
+
+function setBackgroundFallback(el, fallback){
+  if(!el) return;
+  const bg = getComputedStyle(el).backgroundImage;
+  const match = bg.match(/url\(["']?(.*?)["']?\)/);
+  if(!match || !match[1]) return;
+  const test = new Image();
+  test.onerror = () => { el.style.backgroundImage = `url("${fallback}")`; };
+  test.src = match[1];
+}
+
+setBackgroundFallback(document.getElementById("heroBg"), "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1800&q=85");
+setBackgroundFallback(document.getElementById("bannerBg"), "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=85");
+setBackgroundFallback(document.getElementById("ctaBg"), "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1800&q=85");
+setBackgroundFallback(document.getElementById("spHeroBg"), "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1800&q=85");
+
+/* ── Services Filter ── */
+function filterServices(category, button){
+  document.querySelectorAll(".sp-filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+
+  document.querySelectorAll(".sp-category").forEach(section => {
+    const show = category === "all" || section.dataset.cat === category;
+
+    if(show){
+      section.style.display = "";
+      requestAnimationFrame(() => section.classList.add("vis"));
+    }else{
+      section.style.display = "none";
+      section.classList.remove("vis");
+    }
+  });
+
+  const filters = document.getElementById("spFilters");
+  if(filters){
+    const top = filters.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+}
+
+/* ── Make service cards/links open the services page cleanly ── */
+document.querySelectorAll("[data-service-category]").forEach(card => {
+  card.addEventListener("click", event => {
+    event.preventDefault();
+    goServices(card.dataset.serviceCategory);
+  });
+});
+
+/* ── External links open safely ── */
+document.querySelectorAll('a[target="_blank"]').forEach(link => {
+  link.setAttribute("rel", "noopener noreferrer");
+});
+
+/* ── Counter animation, only if counters exist ── */
+function animateCount(el, target, suffix){
+  let start = 0;
+  const duration = 1600;
+  const step = target / (duration / 16);
+
+  const timer = setInterval(() => {
+    start += step;
+
+    if(start >= target){
+      start = target;
+      clearInterval(timer);
+    }
+
+    el.textContent = suffix === "★"
+      ? start.toFixed(1) + "★"
+      : Math.floor(start) + suffix;
+  }, 16);
+}
+
+const countersRun = new Set();
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting && !countersRun.has(entry.target)){
+      countersRun.add(entry.target);
+      animateCount(
+        entry.target,
+        parseFloat(entry.target.dataset.count || "0"),
+        entry.target.dataset.suffix || ""
+      );
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll("[data-count]").forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html> 
